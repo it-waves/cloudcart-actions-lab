@@ -22,7 +22,7 @@ jobs:
           path: target/*.jar
   report:
     needs: build
-    runs-on: ubuntu-lastest
+    runs-on: ubuntu-latest
     steps:
       - name: Comment on the commit
         env:
