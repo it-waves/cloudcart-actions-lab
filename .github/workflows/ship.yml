@@ -23,8 +23,11 @@ jobs:
   report:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Comment on the commit
         env:
           GH_TOKEN: ${{ github.token }}
+          NOTIFY_TOKEN: "tok_live_8f3a91c2"
         run: gh api repos/${{ github.repository }}/commits/${{ github.sha }}/comments -f body="Build ${{ github.run_number }} passed" --silent
