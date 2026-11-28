@@ -7,8 +7,14 @@ permissions:
 jobs:
   label:
     runs-on: ubuntu-latest
+    permissions:
+      issues: write
     steps:
       - name: Create a label
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh api -X POST repos/${{ github.repository }}/labels -f name=shipped-${{ github.run_id }} -f color=0e8a16
+        run: gh api -X POST repos/${{ github.repository }}/labels -f name=shipped-${{ github.run_id }} -f color=0e8a16 --jq .name
+      - name: Delete it again
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X DELETE repos/${{ github.repository }}/labels/shipped-${{ github.run_id }}
